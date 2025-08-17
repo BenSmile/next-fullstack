@@ -1,7 +1,6 @@
-export default function Home() {
-  return (
-    <>
-      page
-    </>
-  );
+import { Button } from '@/components/ui/button';
+import db from '@/lib/db';
+
+export default async function Home() {
+  return <>home</>;
 }
