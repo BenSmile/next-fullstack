@@ -44,4 +44,24 @@ const alert = (config: AlertConfig) => {
     useGlobalStore.getState().showAlert(config);
 }
 
+
+// TO Read
+
+// export const alert = (config: AlertConfig) =>
+//   useGlobalStore.getState().showAlert(config);
+
+// export const closeAlert = () =>
+//   useGlobalStore.getState().updateAlertOpen(false);
+
+// export const confirmAlert = () => {
+//   const { alertConfig } = useGlobalStore.getState();
+//   alertConfig?.onConfirm?.();
+//   closeAlert();
+// };
+
+// export const cancelAlert = () => {
+//   const { alertConfig } = useGlobalStore.getState();
+//   alertConfig?.onCancel?.();
+//   closeAlert();
+
 export { useGlobalStore, alert };

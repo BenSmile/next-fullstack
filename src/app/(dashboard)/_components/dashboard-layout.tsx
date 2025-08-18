@@ -12,6 +12,9 @@ import Link from 'next/link';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import ThemeToggle from '@/components/theme-toggle';
+import z from "zod";
+import { customErrorMap } from '@/lib/customErrorMap';
+z.setErrorMap(customErrorMap);
 
 type DashboardLayoutProps = {
     children: ReactNode;
