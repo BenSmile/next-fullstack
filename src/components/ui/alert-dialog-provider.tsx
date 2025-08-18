@@ -37,9 +37,11 @@ const AlertDialogProvider = () => {
         <AlertDialog open={alertOpen} onOpenChange={updateAlertOpen}>
 
             <AlertDialogContent>
-                <AlertDialogTitle>
-                    {alertConfig.title || "Confirmation Required"}
-                </AlertDialogTitle>
+                <AlertDialogHeader>
+                    <AlertDialogTitle>
+                        {alertConfig.title || "Confirmation Required"}
+                    </AlertDialogTitle>
+                </AlertDialogHeader>
                 <AlertDialogDescription>
                     {alertConfig.description || "Are you sure you want to perform this action?"}
                 </AlertDialogDescription>
