@@ -1,9 +1,16 @@
-import React from 'react'
+import { ServingUnitCards } from "@/app/(dashboard)/admin/foods-management/serving-units/_components/serving-unit-cards";
+import { ServingUnitFormDialog } from "@/app/(dashboard)/admin/foods-management/serving-units/_components/serving-unit-form-dialog";
 
-const page = () => {
-    return (
-        <div>serving units</div>
-    )
-}
+const Page = () => {
+  return (
+    <>
+      <div className="mb-6 flex items-center justify-between">
+        <h1 className="text-3xl font-semibold">Serving Units List</h1>
+        <ServingUnitFormDialog />
+      </div>
+      <ServingUnitCards />
+    </>
+  );
+};
 
-export default page
+export default Page;
