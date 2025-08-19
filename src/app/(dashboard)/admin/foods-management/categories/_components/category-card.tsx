@@ -8,6 +8,7 @@ import { Edit, Trash } from 'lucide-react';
 import { alert } from '@/lib/useGlobalStore';
 import { useCategoriesStore } from '../_libs/useCategoryStore';
 import CategoryCardSkeleton from './category-card-skeleton';
+import NoItemsFound from '@/components/no-items-found';
 
 const CategoryCard = () => {
 
@@ -15,6 +16,12 @@ const CategoryCard = () => {
 
     const categoriesQuery = useCategories();
     const deleteCategoryMutation = useDeleteCategory()
+
+    if (categoriesQuery.data?.length === 0) {
+        return <NoItemsFound onClick={() => {
+            updateCategoryDialogOpen(true)
+        }} />
+    }
 
     return (
         <div className='grid grid-cols-1 lg:grid-cols-4 md:grid-cols-2 gap-2'>
