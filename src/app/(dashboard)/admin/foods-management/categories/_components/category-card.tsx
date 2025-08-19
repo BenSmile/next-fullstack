@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Edit, Trash } from 'lucide-react';
 import { alert } from '@/lib/useGlobalStore';
 import { useCategoriesStore } from '../_libs/useCategoryStore';
+import CategoryCardSkeleton from './category-card-skeleton';
 
 const CategoryCard = () => {
 
@@ -16,9 +17,9 @@ const CategoryCard = () => {
     const deleteCategoryMutation = useDeleteCategory()
 
     return (
-        <div className='grid grid-cols-4 gap-2'>
+        <div className='grid grid-cols-1 lg:grid-cols-4 md:grid-cols-2 gap-2'>
             {
-                categoriesQuery.data?.map((item) => (
+                categoriesQuery.isLoading ? (<CategoryCardSkeleton />) : categoriesQuery.data?.map((item) => (
                     <div key={item.id}
                         className="bg-accent flex flex-col justify-between gap-3 rounded-lg p-6 shadow-md" >
                         <p className='truncate'>{item.name}</p>
