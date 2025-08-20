@@ -35,8 +35,8 @@ const ControlledInput = <T extends FieldValues>({
                     data-slot="input"
                     aria-invalid={!!error}
                     className={className}
-                    {...field}
                     {...props}
+                    {...field}
                 />
                 {!!error && (
                     <p className='text-destructive text-sm'>{error.message}</p>

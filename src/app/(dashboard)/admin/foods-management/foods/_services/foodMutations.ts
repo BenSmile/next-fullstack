@@ -1,0 +1,97 @@
+"use server";
+
+import { executeAction } from "@/lib/executeAction";
+import { foodSchema, FoodSchema } from "../_types/foodSchema";
+import db from "@/lib/db";
+import { toNumberSafe } from "@/lib/utils";
+
+const createFood = async (data: FoodSchema) => {
+    await executeAction({
+        actionFn: async () => {
+            const validatedData = foodSchema.parse(data)
+
+            const food = await db.food.create({
+                data: {
+                    name: validatedData.name,
+                    calories: toNumberSafe(validatedData.calories),
+                    carbohydrates: toNumberSafe(validatedData.calories),
+                    fat: toNumberSafe(validatedData.fat),
+                    fiber: toNumberSafe(validatedData.fiber),
+                    sugar: toNumberSafe(validatedData.sugar),
+                    protein: toNumberSafe(validatedData.protein),
+                    categoryId: toNumberSafe(validatedData.categoryId) || null,
+                }
+            });
+
+            await Promise.all(
+                validatedData.foodServingUnits.map(async (unit) => {
+                    await db.foodServiceUnit.create({
+                        data: {
+                            foodId: food.id,
+                            grams: toNumberSafe(unit.grams),
+                            servinUnitId: toNumberSafe(unit.foodServingUnitId),
+                        }
+                    })
+                })
+            );
+        }
+    });
+};
+
+const updateFood = async (data: FoodSchema) => {
+    await executeAction({
+        actionFn: async () => {
+
+            const validatedData = foodSchema.parse(data);
+
+            if (validatedData.action === "update") {
+                await db.food.update({
+                    where: { id: validatedData.id },
+                    data: {
+                        name: validatedData.name,
+                        calories: toNumberSafe(validatedData.calories),
+                        carbohydrates: toNumberSafe(validatedData.calories),
+                        fat: toNumberSafe(validatedData.fat),
+                        fiber: toNumberSafe(validatedData.fiber),
+                        sugar: toNumberSafe(validatedData.sugar),
+                        protein: toNumberSafe(validatedData.protein),
+                        categoryId: toNumberSafe(validatedData.categoryId) || null,
+                    },
+                })
+
+                await db.foodServiceUnit.deleteMany({
+                    where: { foodId: validatedData.id },
+                })
+
+                await Promise.all(
+                    validatedData.foodServingUnits.map(async (unit) => {
+                        await db.foodServiceUnit.create({
+                            data: {
+                                foodId: validatedData.id,
+                                grams: toNumberSafe(unit.grams),
+                                servinUnitId: toNumberSafe(unit.foodServingUnitId),
+                            }
+                        })
+                    })
+                );
+            }
+        }
+    });
+}
+
+
+const deleteFood = async (id: number) => {
+    await executeAction({
+        actionFn: async () => {
+            await db.foodServiceUnit.deleteMany({
+                where: { id }
+            });
+
+            await db.food.delete({
+                where: { id }
+            })
+        }
+    })
+}
+
+export { createFood, updateFood, deleteFood };
