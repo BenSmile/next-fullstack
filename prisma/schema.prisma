@@ -41,7 +41,7 @@ model Food {
   updatedAt       DateTime          @updatedAt
   category        Category?         @relation(fields: [categoryId], references: [id])
   categoryId      Int?
-  foodServiceUnit FoodServiceUnit[]
+  foodServiceUnit FoodServingUnit[]
   meal            Meal?             @relation(fields: [mealId], references: [id])
   mealId          Int?
   mealFood        MealFood[]
@@ -60,11 +60,11 @@ model ServingUnit {
   name            String            @unique
   createdAt       DateTime          @default(now())
   updatedAt       DateTime          @updatedAt
-  foodServiceUnit FoodServiceUnit[]
+  foodServiceUnit FoodServingUnit[]
   mealFood        MealFood[]
 }
 
-model FoodServiceUnit {
+model FoodServingUnit {
   id           Int         @id @default(autoincrement())
   food         Food        @relation(fields: [foodId], references: [id])
   foodId       Int

@@ -25,7 +25,7 @@ const createFood = async (data: FoodSchema) => {
 
             await Promise.all(
                 validatedData.foodServingUnits.map(async (unit) => {
-                    await db.foodServiceUnit.create({
+                    await db.foodServingUnit.create({
                         data: {
                             foodId: food.id,
                             grams: toNumberSafe(unit.grams),
@@ -59,13 +59,13 @@ const updateFood = async (data: FoodSchema) => {
                     },
                 })
 
-                await db.foodServiceUnit.deleteMany({
+                await db.foodServingUnit.deleteMany({
                     where: { foodId: validatedData.id },
                 })
 
                 await Promise.all(
                     validatedData.foodServingUnits.map(async (unit) => {
-                        await db.foodServiceUnit.create({
+                        await db.foodServingUnit.create({
                             data: {
                                 foodId: validatedData.id,
                                 grams: toNumberSafe(unit.grams),
@@ -83,7 +83,7 @@ const updateFood = async (data: FoodSchema) => {
 const deleteFood = async (id: number) => {
     await executeAction({
         actionFn: async () => {
-            await db.foodServiceUnit.deleteMany({
+            await db.foodServingUnit.deleteMany({
                 where: { id }
             });
 

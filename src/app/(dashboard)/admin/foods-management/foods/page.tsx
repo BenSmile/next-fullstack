@@ -1,9 +1,10 @@
 import React from 'react'
+import FoodFormDialog from './_components/foodFormDialog'
 
-const page = () => {
+const Page = () => {
     return (
-        <div>food</div>
+        <FoodFormDialog />
     )
 }
 
-export default page
+export default Page
