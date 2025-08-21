@@ -14,6 +14,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel,
 import ThemeToggle from '@/components/theme-toggle';
 import z from "zod";
 import { customErrorMap } from '@/lib/customErrorMap';
+import { useSignOut } from '@/app/(auth)/sign-in/_services/useSignInMutation';
 z.setErrorMap(customErrorMap);
 
 type DashboardLayoutProps = {
@@ -69,6 +70,8 @@ const RouteGroup = ({ group, items }: RouteGroupProps) => {
     const [open, setOpen] = useState<boolean>(false)
 
     const pathname = usePathname();
+
+    const useSignOutMutation = useSignOut()
 
     return (
         <Collapsible.Root
@@ -173,7 +176,7 @@ const DashboardLayout = ({ children }: DashboardLayoutProps) => {
                 open={open}
                 onOpenChange={setOpen}>
                 <Collapsible.Content forceMount>
-                    <div className={`bg-background fixed top-0 left-0 h-screen w-64 border p-2.5 transition-transform duration-300 ${open ? "translate-x-0" : "-translate-x-full"} `}>
+                    <div className={`bg-background fixed top-0 left-0 h-screen w-64 border p-2.5  transition-transform duration-300 ${open ? "translate-x-0" : "-translate-x-full"} `}>
 
                         <div className="flex items-center justify-between">
                             <h1 className='font-semibold'>Admin Dashboard</h1>
