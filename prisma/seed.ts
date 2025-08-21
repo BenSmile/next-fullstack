@@ -4,7 +4,7 @@ import bcrypt from "bcryptjs";
 const prisma = new PrismaClient();
 
 async function main() {
-    const adminEmail = "super@admin.com";
+    const adminEmail = " ";
 
     const existingAdmin = await prisma.user.findUnique({
         where: { email: adminEmail }

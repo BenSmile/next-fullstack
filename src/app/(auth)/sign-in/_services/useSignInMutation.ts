@@ -2,8 +2,7 @@ import { useMutation } from "@tanstack/react-query";
 
 import { useRouter } from "next/navigation";
 import { SignInSchema } from "../_types/signInSchema";
-import { signIn } from "./signInMutations";
-import { signOut } from "@/lib/auth";
+import { signIn, signOut } from "./signInMutations";
 
 
 const useSignIn = () => {
@@ -12,7 +11,6 @@ const useSignIn = () => {
         mutationFn: async (data: SignInSchema) => {
             await signIn(data);
         },
-
     })
 }
 
@@ -21,9 +19,7 @@ const useSignOut = () => {
     const router = useRouter();
 
     return useMutation({
-        mutationFn: async () => {
-            await signOut();
-        },
+        mutationFn: signOut,
         onSuccess: () => {
             router.push("/sign-in");
         }
