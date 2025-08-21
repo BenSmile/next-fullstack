@@ -84,7 +84,7 @@ const deleteFood = async (id: number) => {
     await executeAction({
         actionFn: async () => {
             await db.foodServingUnit.deleteMany({
-                where: { id }
+                where: { foodId: id }
             });
 
             await db.food.delete({

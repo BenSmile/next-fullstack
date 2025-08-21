@@ -49,12 +49,11 @@ const ControlledSelect = <T extends FieldValues>({
                                 {clearable && !!restField.value && (
                                     <Button
                                         variant="ghost"
-                                        className=' text-foreground/40 hover:bg-accent/0 absolute top-1/2 right-8 size-4 -traslate-y-1/2'
                                         size="icon"
-                                        onClick={() => {
-                                            onChange("");
-                                        }}>
-                                        <X />
+                                        onClick={() => onChange("")}
+                                        className="absolute right-8 top-1/2 -translate-y-1/2 grid place-items-center size-5 text-foreground/40 hover:bg-transparent"
+                                    >
+                                        <X className="w-4 h-4" />
                                     </Button>
                                 )}
                             </div>

@@ -30,7 +30,7 @@ const foodFilterDefaultValues: FoodFilterSchema = {
     categoryId: "",
     sortBy: "name",
     sortOrder: "desc",
-    page: 0,
+    page: 1,
     pageSize: 12
 }
 

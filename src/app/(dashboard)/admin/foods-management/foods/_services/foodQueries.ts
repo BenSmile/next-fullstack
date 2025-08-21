@@ -1,3 +1,5 @@
+"use server";
+
 import db from "@/lib/db";
 import { foodFilterSchema, FoodFilterSchema } from "../_types/foodFilerSchema";
 import { PaginatedResult } from "@/lib/types/paginatedResult";
@@ -21,7 +23,7 @@ const getFoods = async (filters: FoodFilterSchema): Promise<PaginatedResult<Food
         proteinsRange,
         categoryId,
         sortBy = "name",
-        sortOrder,
+        sortOrder = "desc",
         page,
         pageSize,
     } = validatedFilters;
@@ -77,7 +79,7 @@ const getFoods = async (filters: FoodFilterSchema): Promise<PaginatedResult<Food
             where,
             orderBy: { [sortBy]: sortOrder },
             skip,
-            take: page,
+            take: pageSize,
             include: {
                 foodServiceUnit: true
             }

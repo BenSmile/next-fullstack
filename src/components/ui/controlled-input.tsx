@@ -25,7 +25,9 @@ const ControlledInput = <T extends FieldValues>({
 
     return (
         <div className={cn('w-full', containerClassName)}>
-            <Label className='mb-2' htmlFor={name}>{label}</Label>
+            {
+                !!label && <Label className='mb-2' htmlFor={name}>{label}</Label>
+            }
             <Controller name={name} control={control} render={({
                 field, fieldState: { error }
             }) => (<>

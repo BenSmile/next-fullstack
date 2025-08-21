@@ -4,7 +4,6 @@ import { getFood, getFoods } from "./foodQueries";
 
 const useFoods = () => {
 
-
     const { foodFilters } = useFoodStore();
 
     return useQuery({
