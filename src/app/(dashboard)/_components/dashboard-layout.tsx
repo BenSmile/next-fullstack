@@ -119,7 +119,7 @@ const DashboardLayout = ({ children }: DashboardLayoutProps) => {
     const [open, setOpen] = useState<boolean>(false)
     return (
         <div className='flex'>
-            <div className="bg-background fixed z-10 flex h-13 items-center w-screen justify-between px-2 border">
+            <div className="bg-background fixed z-10 flex h-14 items-center w-screen justify-between px-2 border">
 
                 <Collapsible.Root
                     className='h-full'
@@ -173,7 +173,7 @@ const DashboardLayout = ({ children }: DashboardLayoutProps) => {
                 open={open}
                 onOpenChange={setOpen}>
                 <Collapsible.Content forceMount>
-                    <div className={`bg-background fixed top-0 left-0 h-screen w-64 border p-4 transition-transform duration-300 ${open ? "translate-x-0" : "-translate-x-full"} `}>
+                    <div className={`bg-background fixed top-0 left-0 h-screen w-64 border p-2.5 transition-transform duration-300 ${open ? "translate-x-0" : "-translate-x-full"} `}>
 
                         <div className="flex items-center justify-between">
                             <h1 className='font-semibold'>Admin Dashboard</h1>
@@ -196,7 +196,7 @@ const DashboardLayout = ({ children }: DashboardLayoutProps) => {
                 </Collapsible.Content>
             </Collapsible.Root>
 
-            <main className={`transition-margin mt-13 flex-1 p-4 duration-300 ${open ? "ml-64" : "ml-0"}`}>
+            <main className={`transition-[margin] mt-14 flex-1 p-4 duration-300 ${open ? "ml-64" : "ml-0"}`}>
                 {children}
             </main>
         </div>

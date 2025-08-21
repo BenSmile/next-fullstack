@@ -1,7 +1,7 @@
 "use client";
 
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Apple, Ruler } from "lucide-react";
+import { Apple, Boxes, Ruler } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -35,7 +35,7 @@ const Layout = ({ children }: LayoutProps) => {
                         </TabsTrigger>
                         <TabsTrigger value="categories" asChild>
                             <Link href="/admin/foods-management/categories">
-                                <Apple />
+                                <Boxes />
                                 Categories
                             </Link>
                         </TabsTrigger>
