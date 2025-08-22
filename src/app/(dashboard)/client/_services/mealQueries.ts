@@ -1,3 +1,5 @@
+"use server";
+
 import { mealFiltersSchema, MealFiltersSchema } from "../_types/mealFiltersSchema";
 import { auth } from "@/lib/auth";
 import { Prisma } from "$/generated/prisma";
@@ -15,6 +17,8 @@ const getMeals = async (filters: MealFiltersSchema) => {
     const { dateTime } = validatedFilters || {};
 
     const where: Prisma.MealWhereInput = {};
+
+    console.log("validatedFilters meals:", validatedFilters)
 
     if (dateTime !== undefined) {
         const startDate = new Date(dateTime);

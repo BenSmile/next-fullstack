@@ -1,3 +1,5 @@
+"use server";
+
 import { executeAction } from "@/lib/executeAction";
 import { mealSchema, MealSchema } from "../_types/mealSchema";
 import db from "@/lib/db";
@@ -6,7 +8,10 @@ import { toNumberSafe } from "@/lib/utils";
 const createMeal = async (data: MealSchema) => {
     await executeAction({
         actionFn: async () => {
+
             const validatedData = mealSchema.parse(data);
+
+            console.log("validatedData: ", validatedData)
 
             const meal = await db.meal.create({
                 data: {

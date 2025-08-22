@@ -6,7 +6,7 @@ import { mealDefaultValues, mealSchema, MealSchema } from "../_types/mealSchema"
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMealStore } from "../_libs/useMealStore";
 import { useMeal } from "../_services/useMealsQueries";
-import { useCreateMeal, useDeleteMeal, useUpdateMeal } from "../_services/useMealsMutations";
+import { useCreateMeal, useUpdateMeal } from "../_services/useMealsMutations";
 import { useEffect } from "react";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -38,7 +38,6 @@ const MealFormDialog = ({ session, smallTrigger }: MealFormDialogProps) => {
     const mealQuery = useMeal();
     const createMealMutation = useCreateMeal();
     const updateMealMutation = useUpdateMeal();
-    const deleteMealMutation = useDeleteMeal();
 
     useEffect(() => {
         if (!!selectedMealId && mealQuery.data) {
@@ -85,11 +84,11 @@ const MealFormDialog = ({ session, smallTrigger }: MealFormDialogProps) => {
 
             <DialogTrigger asChild>
                 {smallTrigger ? (
-                    <Button size="icon" variant="ghost" type="button">
+                    <Button size="icon" type="button">
                         <Plus />
                     </Button>
                 ) : (
-                    <Button size="icon" variant="ghost" type="button">
+                    <Button type="button">
                         <Plus />
                         New Meal
                     </Button>
@@ -114,7 +113,7 @@ const MealFormDialog = ({ session, smallTrigger }: MealFormDialogProps) => {
                         </div>
                     </FormProvider>
                     <DialogFooter>
-                        <Button>
+                        <Button isLoading={isPending}>
                             {!!selectedMealId ? "Edit" : "Create"} Meal
                         </Button>
                     </DialogFooter>
